@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div id="calculator" class="calculator">
+        <!-- Display -->
+        <input type="text" id="display" class="display" readonly aria-label="Calculator display" />
+        <!-- Buttons -->
+        <div class="buttons">
+            <!-- Row 1: Clear and operations -->
+            <button id="clear" class="clear" aria-label="Clear">C</button>
+            <button class="operator" data-operation="divide" aria-label="Divide">/</button>
+            <button class="operator" data-operation="multiply" aria-label="Multiply">*</button>
+            <button class="operator" data-operation="subtract" aria-label="Subtract">-</button>
+
+            <!-- Row 2: Digits 7 8 9 and addition -->
+            <button class="digit" data-value="7" aria-label="Seven">7</button>
+            <button class="digit" data-value="8" aria-label="Eight">8</button>
+            <button class="digit" data-value="9" aria-label="Nine">9</button>
+            <button class="operator" data-operation="add" aria-label="Add">+</button>
+
+            <!-- Row 3: Digits 4 5 6 -->
+            <button class="digit" data-value="4" aria-label="Four">4</button>
+            <button class="digit" data-value="5" aria-label="Five">5</button>
+            <button class="digit" data-value="6" aria-label="Six">6</button>
+            <button class="operator" data-operation="equals" aria-label="Equals" id="equals">=</button>
+
+            <!-- Row 4: Digits 1 2 3 -->
+            <button class="digit" data-value="1" aria-label="One">1</button>
+            <button class="digit" data-value="2" aria-label="Two">2</button>
+            <button class="digit" data-value="3" aria-label="Three">3</button>
+            <button class="digit" data-value="0" aria-label="Zero">0</button>
+
+            <!-- Row 5: Decimal point -->
+            <button class="digit" data-value="." aria-label="Decimal point">.</button>
+        </div>
+    </div>
+</body>
+</html>

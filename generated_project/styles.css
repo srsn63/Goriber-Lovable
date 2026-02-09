@@ -1,0 +1,202 @@
+/*
+    Calculator UI Styles
+    Implements responsive layout and visual design for the simple calculator.
+*/
+
+/* Root variables for colors, spacing and radii */
+:root {
+    /* Colors */
+    --color-bg: #f9f9f9;
+    --color-display-bg: #eaeaea;
+    --color-display-text: #333;
+    --color-btn-bg: #ffffff;
+    --color-btn-text: #333;
+    --color-btn-hover: #f0f0f0;
+    --color-btn-active: #e0e0e0;
+    --color-digit-bg: #e0e0e0;
+    --color-digit-hover: #d0d0d0;
+    --color-digit-active: #c0c0c0;
+    --color-operator-bg: #ff9500;
+    --color-operator-hover: #e08900;
+    --color-operator-active: #c77700;
+    --color-clear-bg: #ff3b30;
+    --color-clear-hover: #e0332a;
+    --color-clear-active: #c02b22;
+    --color-backspace-bg: #ffcc00;
+    --color-backspace-hover: #e0b800;
+    --color-backspace-active: #c0a400;
+    --color-equals-bg: #34c759;
+    --color-equals-hover: #2faf4e;
+    --color-equals-active: #279944;
+    /* Layout */
+    --spacing: 20px;
+    --radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Global box-sizing reset */
+* {
+    box-sizing: border-box;
+}
+
+/* Root container – flex column to naturally stack display and buttons */
+.calculator {
+    max-width: 400px;
+    margin: var(--spacing) auto; /* centers and adds vertical spacing */
+    padding: var(--spacing);
+    background-color: var(--color-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Display */
+#display {
+    width: 100%;
+    height: 60px;
+    font-size: 1.5rem;
+    text-align: right;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: var(--color-display-bg);
+    color: var(--color-display-text);
+    margin-bottom: 15px;
+}
+
+/* Buttons container – CSS Grid layout */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Base button style – applies to all buttons inside .buttons */
+.buttons button {
+    height: 60px;
+    font-size: 1.2rem;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: var(--color-btn-bg);
+    color: var(--color-btn-text);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    user-select: none;
+}
+
+/* Hover & active states */
+.buttons button:hover {
+    background-color: var(--color-btn-hover);
+}
+
+.buttons button:active {
+    transform: scale(0.97);
+    background-color: var(--color-btn-active);
+}
+
+/* Digit buttons */
+.digit {
+    background-color: var(--color-digit-bg);
+    color: var(--color-btn-text);
+}
+
+.digit:hover {
+    background-color: var(--color-digit-hover);
+}
+
+.digit:active {
+    background-color: var(--color-digit-active);
+}
+
+/* Operator buttons */
+.operator {
+    background-color: var(--color-operator-bg);
+    color: #fff;
+}
+
+.operator:hover {
+    background-color: var(--color-operator-hover);
+}
+
+.operator:active {
+    background-color: var(--color-operator-active);
+}
+
+/* Clear button */
+#clear {
+    background-color: var(--color-clear-bg);
+    color: #fff;
+}
+
+#clear:hover {
+    background-color: var(--color-clear-hover);
+}
+
+#clear:active {
+    background-color: var(--color-clear-active);
+}
+
+/* Backspace button – not present in current HTML but styled for completeness */
+#backspace {
+    background-color: var(--color-backspace-bg);
+    color: var(--color-btn-text);
+}
+
+#backspace:hover {
+    background-color: var(--color-backspace-hover);
+}
+
+#backspace:active {
+    background-color: var(--color-backspace-active);
+}
+
+/* Equals button */
+#equals {
+    background-color: var(--color-equals-bg);
+    color: #fff;
+}
+
+#equals:hover {
+    background-color: var(--color-equals-hover);
+}
+
+#equals:active {
+    background-color: var(--color-equals-active);
+}
+
+/* Zero button – make it span two columns for better layout */
+button[data-value="0"] {
+    grid-column: span 2;
+}
+
+/* Empty placeholder – not used but retained for potential future layout */
+.empty {
+    background: transparent;
+    visibility: hidden; /* keep space but hide */
+    pointer-events: none;
+}
+
+/* Responsive adjustments for tablets and mobile */
+@media (max-width: 600px) {
+    .calculator {
+        margin: 10px auto;
+        padding: 15px;
+    }
+    #display {
+        font-size: 1.2rem;
+        height: 50px;
+    }
+    .buttons button {
+        font-size: 1rem;
+        height: 50px;
+        padding: 10px;
+    }
+    .buttons {
+        gap: 8px;
+    }
+}
